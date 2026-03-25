@@ -3,70 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dashboard PRE REGISTRO</title>
+  <title>Dashboard PRE REGISTRO | Peru Tractor</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-
-<div class="container">
-
-  <header class="topbar">
-    <div>
-      <h1>Dashboard PRE REGISTRO</h1>
-      <p>Control operativo y financiero</p>
-    </div>
-    <button id="btnActualizar" class="btn">Actualizar</button>
-  </header>
-
-  <section class="filters">
-    <select id="year"></select>
-    <select id="proveedor"></select>
-    <select id="agenteAduana"></select>
-    <select id="naviera"></select>
-    <select id="estado"></select>
-    <select id="estadoTrabajo"></select>
-    <select id="estadoPago"></select>
-    <input id="factura" placeholder="Buscar factura / HR">
-    <button id="btnFiltrar" class="btn primary">Filtrar</button>
-    <button id="btnLimpiar" class="btn secondary">Limpiar</button>
-  </section>
-
-  <section class="kpis" id="kpis"></section>
-
-  <section class="charts">
-    <div class="chart-card">
-      <h3>Estado de trabajo</h3>
-      <div class="chart-box">
-        <canvas id="chartTrabajo"></canvas>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img
+          src="logo.png"
+          alt="Peru Tractor"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
+        />
+        <div id="brandFallback" class="brand-fallback" style="display:none;">PT</div>
+        <div class="brand-text">
+          <h2>PERU TRACTOR</h2>
+          <p>Dashboard Ejecutivo</p>
+        </div>
       </div>
-    </div>
 
-    <div class="chart-card">
-      <h3>Estado de pago</h3>
-      <div class="chart-box">
-        <canvas id="chartPago"></canvas>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Filtros</div>
+
+        <label class="filter-label">Año</label>
+        <select id="year"></select>
+
+        <label class="filter-label">Proveedor</label>
+        <select id="proveedor"></select>
+
+        <label class="filter-label">Agente Aduana</label>
+        <select id="agenteAduana"></select>
+
+        <label class="filter-label">Naviera</label>
+        <select id="naviera"></select>
+
+        <label class="filter-label">Estado</label>
+        <select id="estado"></select>
+
+        <label class="filter-label">Trabajo</label>
+        <select id="estadoTrabajo"></select>
+
+        <label class="filter-label">Pago</label>
+        <select id="estadoPago"></select>
+
+        <label class="filter-label">Factura / HR</label>
+        <input id="factura" type="text" placeholder="Buscar factura / HR" />
+
+        <div class="sidebar-actions">
+          <button id="btnFiltrar" class="btn btn-primary">Filtrar</button>
+          <button id="btnLimpiar" class="btn btn-secondary">Limpiar</button>
+          <button id="btnActualizar" class="btn btn-ghost">Actualizar</button>
+        </div>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <section class="card">
-    <h3>Cuadro financiero</h3>
-    <div id="cuadroFinanciero"></div>
-  </section>
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard PRE REGISTRO</h1>
+          <p>Control operativo, financiero y seguimiento documental</p>
+        </div>
+        <div class="topbar-badge">Actualización en vivo</div>
+      </header>
 
-  <section class="card">
-    <h3>Cuadro financiero por proveedor</h3>
-    <div id="cuadroProveedor"></div>
-  </section>
+      <section class="kpis" id="kpis"></section>
 
-  <section class="card">
-    <h3>Detalle por proveedor</h3>
-    <div id="detalleProveedorFactura"></div>
-  </section>
+      <section class="charts">
+        <div class="chart-card">
+          <div class="section-head">
+            <h3>Estado de trabajo</h3>
+          </div>
+          <div class="chart-box">
+            <canvas id="chartTrabajo"></canvas>
+          </div>
+        </div>
 
-</div>
+        <div class="chart-card">
+          <div class="section-head">
+            <h3>Estado de pago</h3>
+          </div>
+          <div class="chart-box">
+            <canvas id="chartPago"></canvas>
+          </div>
+        </div>
+      </section>
 
-<script src="app.js"></script>
+      <section class="grid-2">
+        <div class="card">
+          <div class="section-head">
+            <h3>Cuadro financiero</h3>
+          </div>
+          <div id="cuadroFinanciero"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3>Resumen por agente</h3>
+          </div>
+          <div class="table-wrap" id="tableAgente"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Cuadro financiero por proveedor</h3>
+        </div>
+        <div class="table-wrap" id="cuadroProveedor"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Resumen por año</h3>
+        </div>
+        <div class="table-wrap" id="tableYear"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Detalle por proveedor y factura</h3>
+        </div>
+        <div id="detalleProveedorFactura"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
