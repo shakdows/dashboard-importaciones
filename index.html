@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard PRE REGISTRO</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="topbar">
+    <div>
+      <h1>Dashboard PRE REGISTRO</h1>
+      <p>Control operativo y financiero</p>
+    </div>
+    <button id="btnActualizar" class="btn">Actualizar</button>
+  </header>
+
+  <section class="filters">
+    <select id="year"></select>
+    <select id="proveedor"></select>
+    <select id="agenteAduana"></select>
+    <select id="naviera"></select>
+    <select id="estado"></select>
+    <select id="estadoTrabajo"></select>
+    <select id="estadoPago"></select>
+    <input id="factura" placeholder="Buscar factura / HR">
+    <button id="btnFiltrar" class="btn primary">Filtrar</button>
+    <button id="btnLimpiar" class="btn secondary">Limpiar</button>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="charts">
+    <div class="chart-card">
+      <h3>Estado de trabajo</h3>
+      <div class="chart-box">
+        <canvas id="chartTrabajo"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Estado de pago</h3>
+      <div class="chart-box">
+        <canvas id="chartPago"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Cuadro financiero</h3>
+    <div id="cuadroFinanciero"></div>
+  </section>
+
+  <section class="card">
+    <h3>Cuadro financiero por proveedor</h3>
+    <div id="cuadroProveedor"></div>
+  </section>
+
+  <section class="card">
+    <h3>Detalle por proveedor</h3>
+    <div id="detalleProveedorFactura"></div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
