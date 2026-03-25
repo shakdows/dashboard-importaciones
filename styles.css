@@ -1,20 +1,21 @@
 :root {
-  --bg: #f4f7fb;
+  --bg: #f6f7f9;
   --panel: #ffffff;
-  --panel-soft: #f8fafc;
-  --text: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --panel-soft: #fafafa;
+  --text: #111111;
+  --muted: #5f6368;
+  --line: #e6e6e6;
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 
-  /* Colores editables de PERU TRACTOR */
-  --brand-primary: #111827;
-  --brand-secondary: #f59e0b;
-  --brand-accent: #dc2626;
+  /* Identidad Peru Tractor */
+  --brand-yellow: #f2cc45;
+  --brand-black: #111111;
+  --brand-red: #e53935;
+  --brand-white: #ffffff;
 
-  --success: #16a34a;
-  --danger: #dc2626;
-  --neutral: #64748b;
+  --success: #1faa59;
+  --danger: #d62828;
+  --neutral: #6b7280;
 }
 
 * {
@@ -25,7 +26,9 @@ html, body {
   margin: 0;
   padding: 0;
   font-family: Inter, Arial, sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at top right, rgba(242, 204, 69, 0.10), transparent 24%),
+    linear-gradient(180deg, #f8f9fb 0%, #f3f5f8 100%);
   color: var(--text);
 }
 
@@ -40,13 +43,16 @@ body {
 }
 
 .sidebar {
-  background: linear-gradient(180deg, var(--brand-primary), #1f2937);
-  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(17,17,17,0.98), rgba(17,17,17,0.94)),
+    linear-gradient(180deg, var(--brand-black), #232323);
+  color: white;
   padding: 24px;
   position: sticky;
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  border-right: 4px solid var(--brand-yellow);
 }
 
 .brand {
@@ -57,58 +63,60 @@ body {
 }
 
 .brand-logo {
-  width: 58px;
-  height: 58px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
-  border-radius: 12px;
-  background: #fff;
+  border-radius: 14px;
+  background: white;
   padding: 6px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
 }
 
 .brand-fallback {
-  width: 58px;
-  height: 58px;
-  border-radius: 12px;
-  background: var(--brand-secondary);
-  color: #111827;
-  font-weight: 800;
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+  font-weight: 900;
+  font-size: 28px;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
 }
 
-.brand-text h2 {
+.brand-meta h2 {
   margin: 0;
   font-size: 18px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
 
-.brand-text p {
+.brand-meta p {
   margin: 4px 0 0;
   color: rgba(255,255,255,0.75);
   font-size: 13px;
 }
 
-.sidebar-section {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 18px;
+.sidebar-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
   padding: 18px;
+  backdrop-filter: blur(10px);
 }
 
 .sidebar-title {
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 14px;
-  color: #fff;
+  font-size: 13px;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
+  font-weight: 800;
+  color: var(--brand-yellow);
+  margin-bottom: 14px;
 }
 
 .filter-label {
   display: block;
   font-size: 12px;
-  color: rgba(255,255,255,0.8);
+  color: rgba(255,255,255,0.82);
   margin: 12px 0 6px;
 }
 
@@ -125,8 +133,8 @@ body {
 
 .sidebar select,
 .sidebar input {
-  background: #fff;
-  color: #111827;
+  background: white;
+  color: #111111;
 }
 
 .sidebar-actions {
@@ -137,8 +145,8 @@ body {
 
 .btn {
   cursor: pointer;
-  font-weight: 700;
-  transition: 0.2s ease;
+  font-weight: 800;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
 }
 
 .btn:hover {
@@ -146,21 +154,22 @@ body {
 }
 
 .btn-primary {
-  background: var(--brand-secondary);
-  color: #111827;
+  background: var(--brand-yellow);
+  color: var(--brand-black);
   border: none;
+  box-shadow: 0 10px 18px rgba(242, 204, 69, 0.24);
 }
 
 .btn-secondary {
-  background: var(--brand-accent);
-  color: #fff;
+  background: var(--brand-red);
+  color: white;
   border: none;
 }
 
 .btn-ghost {
   background: rgba(255,255,255,0.08);
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.16);
 }
 
 .main-content {
@@ -175,10 +184,22 @@ body {
   margin-bottom: 22px;
 }
 
+.eyebrow {
+  display: inline-block;
+  background: rgba(242, 204, 69, 0.18);
+  color: #7a5b00;
+  border: 1px solid rgba(242, 204, 69, 0.35);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
 .topbar h1 {
   margin: 0 0 6px;
-  font-size: 36px;
-  line-height: 1.05;
+  font-size: 38px;
+  line-height: 1.02;
 }
 
 .topbar p {
@@ -186,9 +207,10 @@ body {
   color: var(--muted);
 }
 
-.topbar-badge {
-  background: #fff;
+.topbar-pill {
+  background: white;
   border: 1px solid var(--line);
+  border-left: 5px solid var(--brand-yellow);
   border-radius: 999px;
   padding: 10px 14px;
   font-size: 13px;
@@ -204,11 +226,23 @@ body {
 }
 
 .kpi {
-  background: var(--panel);
+  background: linear-gradient(180deg, #ffffff, #fcfcfc);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 18px;
   box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.45s ease both;
+}
+
+.kpi::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--brand-yellow), var(--brand-red));
 }
 
 .kpi .label {
@@ -218,8 +252,8 @@ body {
 }
 
 .kpi .value {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 22px;
+  font-weight: 900;
   line-height: 1.2;
 }
 
@@ -234,7 +268,7 @@ body {
 .card {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 20px;
   box-shadow: var(--shadow);
 }
@@ -270,8 +304,9 @@ body {
 }
 
 .finance-box {
-  background: var(--panel-soft);
+  background: linear-gradient(180deg, #fffef7, #ffffff);
   border: 1px solid var(--line);
+  border-left: 4px solid var(--brand-yellow);
   border-radius: 16px;
   padding: 16px;
 }
@@ -284,7 +319,7 @@ body {
 
 .finance-box .big {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 900;
   margin-bottom: 4px;
 }
 
@@ -312,9 +347,9 @@ td {
 }
 
 th {
-  font-weight: 700;
-  color: #334155;
-  background: #f8fafc;
+  font-weight: 800;
+  color: #344054;
+  background: #fafafa;
 }
 
 .provider-card {
@@ -323,6 +358,7 @@ th {
   overflow: hidden;
   margin-bottom: 18px;
   background: var(--panel-soft);
+  animation: fadeUp 0.45s ease both;
 }
 
 .provider-header {
@@ -331,19 +367,20 @@ th {
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
-  background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(220,38,38,0.08));
+  background:
+    linear-gradient(90deg, rgba(242,204,69,0.18), rgba(229,57,53,0.08));
   border-bottom: 1px solid var(--line);
 }
 
 .provider-title {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .provider-total {
   font-size: 15px;
-  font-weight: 800;
-  color: var(--brand-primary);
+  font-weight: 900;
+  color: var(--brand-black);
 }
 
 .provider-body {
@@ -358,22 +395,56 @@ th {
   padding: 6px 10px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .pagado {
-  background: rgba(22,163,74,0.12);
+  background: rgba(31,170,89,0.14);
   color: var(--success);
 }
 
 .pagar {
-  background: rgba(220,38,38,0.12);
+  background: rgba(214,40,40,0.12);
   color: var(--danger);
 }
 
 .sin {
-  background: rgba(100,116,139,0.14);
+  background: rgba(107,114,128,0.14);
   color: var(--neutral);
+}
+
+.fade-in {
+  animation: fadeIn 0.55s ease both;
+}
+
+.slide-up {
+  animation: fadeUp 0.55s ease both;
+}
+
+.card-animate {
+  animation: fadeUp 0.55s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 1280px) {

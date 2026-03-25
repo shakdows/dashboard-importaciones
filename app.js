@@ -2,7 +2,6 @@ const API = "https://script.google.com/macros/s/AKfycbzW4tA9nMx9KdHjRlmbGMl-YMeG
 
 let chartTrabajo = null;
 let chartPago = null;
-let rawData = null;
 
 function qs(id) {
   return document.getElementById(id);
@@ -64,21 +63,16 @@ function getFilters() {
 
 function buildUrl(filters = {}) {
   const url = new URL(API);
-
   Object.entries(filters).forEach(([key, value]) => {
     if (value) url.searchParams.set(key, value);
   });
-
   return url.toString();
 }
 
 async function cargar(filters = {}) {
   saveSelections();
-
   const res = await fetch(buildUrl(filters));
   const data = await res.json();
-  rawData = data;
-
   render(data);
 }
 
@@ -124,16 +118,23 @@ function renderCharts(summary) {
       labels: ["Trabajado", "Falta trabajar"],
       datasets: [{
         data: [summary.trabajado, summary.faltaTrabajar],
-        backgroundColor: ["#16a34a", "#dc2626"],
-        borderWidth: 2,
-        borderColor: "#ffffff"
+        backgroundColor: ["#16a34a", "#e53935"],
+        borderColor: "#ffffff",
+        borderWidth: 3,
+        hoverOffset: 10
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      animation: {
+        duration: 900,
+        easing: "easeOutQuart"
+      },
       plugins: {
-        legend: { position: "top" }
+        legend: {
+          position: "top"
+        }
       }
     }
   });
@@ -149,16 +150,23 @@ function renderCharts(summary) {
           summary.sinProgramar || 0,
           summary.sinDatoPago || 0
         ],
-        backgroundColor: ["#16a34a", "#dc2626", "#64748b", "#f59e0b"],
-        borderWidth: 2,
-        borderColor: "#ffffff"
+        backgroundColor: ["#16a34a", "#e53935", "#6b7280", "#f59e0b"],
+        borderColor: "#ffffff",
+        borderWidth: 3,
+        hoverOffset: 10
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      animation: {
+        duration: 900,
+        easing: "easeOutQuart"
+      },
       plugins: {
-        legend: { position: "top" }
+        legend: {
+          position: "top"
+        }
       }
     }
   });

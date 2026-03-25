@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dashboard PRE REGISTRO | Peru Tractor</title>
+  <title>Dashboard Ejecutivo | PERU TRACTOR</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <div class="brand">
+      <div class="brand fade-in">
         <img
           src="logo.png"
-          alt="Peru Tractor"
+          alt="PERU TRACTOR"
           class="brand-logo"
           onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
         />
         <div id="brandFallback" class="brand-fallback" style="display:none;">PT</div>
-        <div class="brand-text">
+        <div class="brand-meta">
           <h2>PERU TRACTOR</h2>
           <p>Dashboard Ejecutivo</p>
         </div>
       </div>
 
-      <div class="sidebar-section">
-        <div class="sidebar-title">Filtros</div>
+      <div class="sidebar-card slide-up">
+        <div class="sidebar-title">Filtros estratégicos</div>
 
         <label class="filter-label">Año</label>
         <select id="year"></select>
@@ -33,7 +33,7 @@
         <label class="filter-label">Proveedor</label>
         <select id="proveedor"></select>
 
-        <label class="filter-label">Agente Aduana</label>
+        <label class="filter-label">Agente de Aduana</label>
         <select id="agenteAduana"></select>
 
         <label class="filter-label">Naviera</label>
@@ -60,18 +60,19 @@
     </aside>
 
     <main class="main-content">
-      <header class="topbar">
+      <header class="topbar fade-in">
         <div>
+          <div class="eyebrow">Reporte gerencial</div>
           <h1>Dashboard PRE REGISTRO</h1>
-          <p>Control operativo, financiero y seguimiento documental</p>
+          <p>Seguimiento operativo, financiero y documental de importaciones</p>
         </div>
-        <div class="topbar-badge">Actualización en vivo</div>
+        <div class="topbar-pill">Actualización en vivo</div>
       </header>
 
       <section class="kpis" id="kpis"></section>
 
       <section class="charts">
-        <div class="chart-card">
+        <div class="chart-card card-animate">
           <div class="section-head">
             <h3>Estado de trabajo</h3>
           </div>
@@ -80,7 +81,7 @@
           </div>
         </div>
 
-        <div class="chart-card">
+        <div class="chart-card card-animate">
           <div class="section-head">
             <h3>Estado de pago</h3>
           </div>
@@ -91,14 +92,14 @@
       </section>
 
       <section class="grid-2">
-        <div class="card">
+        <div class="card card-animate">
           <div class="section-head">
             <h3>Cuadro financiero</h3>
           </div>
           <div id="cuadroFinanciero"></div>
         </div>
 
-        <div class="card">
+        <div class="card card-animate">
           <div class="section-head">
             <h3>Resumen por agente</h3>
           </div>
@@ -106,21 +107,21 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card card-animate">
         <div class="section-head">
           <h3>Cuadro financiero por proveedor</h3>
         </div>
         <div class="table-wrap" id="cuadroProveedor"></div>
       </section>
 
-      <section class="card">
+      <section class="card card-animate">
         <div class="section-head">
           <h3>Resumen por año</h3>
         </div>
         <div class="table-wrap" id="tableYear"></div>
       </section>
 
-      <section class="card">
+      <section class="card card-animate">
         <div class="section-head">
           <h3>Detalle por proveedor y factura</h3>
         </div>
